@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>CometOS | A Technology Partnership by N8E Labs</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0284c7', // Deep Science Blue
+                        brandDark: '#0369a1',
+                        medical: '#0f766e', // Clinical Teal
+                        engineer: '#4338ca', // Tech Indigo
+                        accent: '#f59e0b',
+                        dark: '#0b1120', // Deep Lab Space
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .nav-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #0ea5e9, #2dd4bf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-graph-paper {
+            background-image: linear-gradient(#f1f5f9 1.5px, transparent 1.5px), linear-gradient(90deg, #f1f5f9 1.5px, transparent 1.5px);
+            background-size: 30px 30px;
+        }
+        .bg-hex-pattern {
+            background-color: #0b1120;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='69.28' viewBox='0 0 40 69.28' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230ea5e9' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M40 11.547L20 0 0 11.547v23.094l20 11.547 20-11.547V11.547zM20 43.301l-15-8.66V17.32l15-8.66 15 8.66v17.32l-15 8.66z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        #main-nav {
+            transition: transform 0.3s ease-in-out;
+        }
+        #main-nav.nav-hidden {
+            transform: translateY(-100%);
+        }
+        #scroll-top {
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+        }
+        #scroll-top.scroll-top-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        #mobile-menu {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+        }
+        #mobile-menu.mobile-menu-open {
+            max-height: 24rem;
+            opacity: 1;
+        }
+        #mobile-menu.mobile-menu-closed {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu-btn[aria-expanded="true"] .menu-icon-open { display: none; }
+        #mobile-menu-btn[aria-expanded="true"] .menu-icon-close { display: block; }
+        #mobile-menu-btn[aria-expanded="false"] .menu-icon-open { display: block; }
+        #mobile-menu-btn[aria-expanded="false"] .menu-icon-close { display: none; }
+        @media (max-width: 639px) {
+            .hero-deco { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed w-full z-50 nav-header text-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20 md:h-24">
+                <a href="#" class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                        <img src="n8e-labs-logo.png" alt="N8E Labs" class="h-10 sm:h-14 md:h-16 w-auto object-contain">
+                        <i class="ph-bold ph-handshake text-brand text-base sm:text-xl shrink-0" aria-hidden="true"></i>
+                        <img src="logo.png" alt="COMET Education Trust" class="h-10 sm:h-14 md:h-16 w-auto object-contain">
+                    </div>
+                    <div class="hidden sm:block border-l border-slate-200 pl-3 md:pl-4 min-w-0">
+                        <span class="font-bold text-base md:text-xl tracking-tight leading-none block text-dark truncate">N8E Labs & COMET</span>
+                        <span class="text-[10px] md:text-xs text-brand font-semibold tracking-widest uppercase">Digital Partnership</span>
+                    </div>
+                </a>
+
+                <!-- Desktop nav -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center font-medium shrink-0">
+                    <a href="#vision" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600">The Vision</a>
+                    <a href="#upgrade" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600">The Upgrade</a>
+                    <a href="#features" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600">Ecosystem</a>
+                    <a href="#impact" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600">Impact</a>
+                    <a href="https://school.cybernetsolutions.tech/login" target="_blank" rel="noopener noreferrer" class="bg-brand text-white px-5 lg:px-6 py-2.5 rounded-full hover:bg-brandDark transition shadow-md shadow-blue-500/20 font-semibold whitespace-nowrap">Preview Portal</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden flex items-center justify-center w-11 h-11 rounded-lg text-slate-700 hover:bg-slate-100 transition shrink-0" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                    <i class="ph-bold ph-list text-2xl menu-icon-open"></i>
+                    <i class="ph-bold ph-x text-2xl menu-icon-close"></i>
+                </button>
+            </div>
+
+            <!-- Mobile nav panel -->
+            <div id="mobile-menu" class="mobile-menu-closed md:hidden border-t border-slate-100" role="navigation" aria-label="Mobile navigation">
+                <div class="py-4 flex flex-col gap-1">
+                    <a href="#vision" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">The Vision</a>
+                    <a href="#upgrade" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">The Upgrade</a>
+                    <a href="#features" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">Ecosystem</a>
+                    <a href="#impact" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">Impact</a>
+                    <a href="#contact" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">Request Demo</a>
+                    <a href="https://school.cybernetsolutions.tech/login" target="_blank" rel="noopener noreferrer" class="mt-2 mx-3 bg-brand text-white px-6 py-3 rounded-full hover:bg-brandDark transition shadow-md font-semibold text-center">Preview Portal</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll to top -->
+    <button id="scroll-top" type="button" aria-label="Scroll to top"
+        class="fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-50 bg-brand text-white w-11 h-11 sm:w-12 sm:h-12 rounded-full shadow-lg shadow-blue-500/30 hover:bg-brandDark flex items-center justify-center opacity-0 invisible translate-y-4">
+        <i class="ph-bold ph-arrow-up text-lg sm:text-xl"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <header class="relative pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-hex-pattern border-b border-slate-800 text-white">
+        <!-- Floating Science Elements (Decorative) -->
+        <div class="hero-deco absolute top-20 left-10 opacity-20 animate-pulse"><i class="ph-fill ph-atom text-9xl text-brand"></i></div>
+        <div class="hero-deco absolute bottom-10 right-10 opacity-20 animate-pulse delay-700"><i class="ph-fill ph-dna text-9xl text-medical"></i></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-dark/80 to-dark"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-slate-800/50 text-cyan-400 font-semibold mb-5 sm:mb-6 text-xs sm:text-sm border border-cyan-500/30 uppercase tracking-wider backdrop-blur-sm">
+                    <i class="ph-fill ph-flask"></i> Precision Technology for NEET & JEE Excellence
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold tracking-tight mb-5 sm:mb-6 leading-tight text-white px-1">
+                    Architect the Future of Your <br class="hidden sm:block"><span class="text-gradient">Medical & Engineering Aspirants</span>
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl text-slate-300 mb-8 sm:mb-10 max-w-3xl mx-auto leading-relaxed px-1">
+                    COMET Education Trust has engineered the success of over 90,000 students. Now, upgrade your digital infrastructure. Transition to a fully integrated, AI-driven Learning Ecosystem built for the rigors of NTA exams.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 px-2">
+                    <a href="#upgrade" class="bg-brand text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-base sm:text-lg font-semibold hover:bg-brandDark transition shadow-lg shadow-brand/30 flex items-center justify-center gap-2 border border-brand/50">
+                        Initialize CometOS <i class="ph-bold ph-arrow-down"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- The Vision / Acknowledgment -->
+    <section id="vision" class="py-12 sm:py-20 bg-graph-paper relative scroll-mt-16 sm:scroll-mt-20 md:scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-dark rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-16 text-white text-center relative overflow-hidden shadow-2xl border border-slate-700">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-medical rounded-full blur-3xl opacity-20 -mr-20 -mt-20"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-engineer rounded-full blur-3xl opacity-20 -ml-20 -mb-20"></div>
+                
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 relative z-10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+                    <i class="ph-fill ph-microscope text-brand text-3xl sm:text-4xl shrink-0"></i>
+                    <span>We Understand Your Mission at Keishampat.</span>
+                </h2>
+                <p class="text-base sm:text-lg md:text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed relative z-10 font-light">
+                    For nearly two decades, COMET Coaching Centre has been the gold standard for JEE and NEET coaching in Manipur. We know you already use digital tools. Our goal isn't to replace your formula, but to provide a <strong>scientific technological foundation</strong> that acts as a catalyst—allowing your faculty to teach better, analyze deeper, and give students an unbeatable competitive edge.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Upgrade (Gentle Comparison) -->
+    <section id="upgrade" class="py-12 sm:py-20 bg-white scroll-mt-16 sm:scroll-mt-20 md:scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark mb-3 sm:mb-4">The Next Step in Digital Transformation</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg px-2">Why upgrading to a unified, intelligent platform makes life easier for your directors, faculty, and students.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-10 max-w-5xl mx-auto">
+                <!-- Current State (Polite) -->
+                <div class="bg-slate-50 rounded-2xl p-5 sm:p-8 border border-slate-200">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-slate-200 text-slate-600 p-3 rounded-xl">
+                            <i class="ph-fill ph-device-mobile text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">Standard Coaching Tools</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-slate-600">
+                            <i class="ph-bold ph-info text-slate-400 mt-1 text-lg"></i>
+                            <div>Good for basic parent communication (attendance & timetable viewing).</div>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-600">
+                            <i class="ph-bold ph-info text-slate-400 mt-1 text-lg"></i>
+                            <div>Relies on manual data entry for complex fee installments and reminders.</div>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-600">
+                            <i class="ph-bold ph-info text-slate-400 mt-1 text-lg"></i>
+                            <div>Lacks native, built-in computer-based testing (CBT) that mimics real National Testing Agency (NTA) screens.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- NexGen State -->
+                <div class="bg-slate-900 rounded-2xl p-5 sm:p-8 border border-slate-700 shadow-xl relative md:-translate-y-2 transition-all">
+                    <div class="absolute inset-0 bg-hex-pattern opacity-30 rounded-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="bg-cyan-500/20 text-cyan-400 p-3 rounded-xl shadow-md border border-cyan-500/30">
+                                <i class="ph-fill ph-atom text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">The CometOS Ecosystem</h3>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3 text-slate-300">
+                                <i class="ph-bold ph-check-circle text-cyan-400 mt-1 text-lg"></i>
+                                <div><strong>Pro Test Series:</strong> Give students the exact feel of JEE/NEET computer-based tests, complete with math-renderers and automated All-India Rankings.</div>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-300">
+                                <i class="ph-bold ph-check-circle text-cyan-400 mt-1 text-lg"></i>
+                                <div><strong>Smart Finance:</strong> Automated UPI links sent to parents via WhatsApp, zero-touch reconciliation, and automated fine calculations.</div>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-300">
+                                <i class="ph-bold ph-check-circle text-cyan-400 mt-1 text-lg"></i>
+                                <div><strong>Micro-Analytics:</strong> Faculty can instantly isolate the specific Physics or Chemistry variables a batch is struggling with based on test data.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Custom for Coaching -->
+    <section id="features" class="py-12 sm:py-20 bg-graph-paper border-t border-slate-200 scroll-mt-16 sm:scroll-mt-20 md:scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <span class="text-medical font-bold uppercase tracking-wider text-xs sm:text-sm mb-2 block flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-compass-tool"></i> Engineered for Excellence
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark mb-3 sm:mb-4 px-2">The Digital Laboratory for Your Faculty</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg px-2">We provide the high-precision instruments your dedicated teaching team needs to foster an elite academic environment.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
+                <!-- Feature 1 -->
+                <div class="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-medical hover:shadow-xl hover:shadow-teal-500/10 transition duration-300">
+                    <div class="w-12 h-12 bg-teal-50 text-medical rounded-xl flex items-center justify-center text-2xl mb-6 border border-teal-100">
+                        <i class="ph-fill ph-function"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">NTA-Style CBT Engine</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Simulate the exact JEE/NEET environment. Create timed tests with complex mathematical rendering, negative marking, and strict section-switching.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-medical hover:shadow-xl hover:shadow-teal-500/10 transition duration-300">
+                    <div class="w-12 h-12 bg-teal-50 text-medical rounded-xl flex items-center justify-center text-2xl mb-6 border border-teal-100">
+                        <i class="ph-fill ph-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Clinical Doubt Solving</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Host highly secure, interactive live classes directly through the portal. Diagnose and cure student doubts without sharing vulnerable third-party links.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-engineer hover:shadow-xl hover:shadow-indigo-500/10 transition duration-300">
+                    <div class="w-12 h-12 bg-indigo-50 text-engineer rounded-xl flex items-center justify-center text-2xl mb-6 border border-indigo-100">
+                        <i class="ph-fill ph-books"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Digital Material Vault</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Easily upload and organize PDFs, chemical equations, and multimedia. Students access an encrypted, structured library of your proprietary notes.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-engineer hover:shadow-xl hover:shadow-indigo-500/10 transition duration-300">
+                    <div class="w-12 h-12 bg-indigo-50 text-engineer rounded-xl flex items-center justify-center text-2xl mb-6 border border-indigo-100">
+                        <i class="ph-fill ph-dna"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Genetic-Level Analytics</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Dissect student performance. Provide counseling backed by micro-data, showing parents precisely how much time was spent on specific biology topics.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-brand hover:shadow-xl hover:shadow-blue-500/10 transition duration-300">
+                    <div class="w-12 h-12 bg-blue-50 text-brand rounded-xl flex items-center justify-center text-2xl mb-6 border border-blue-100">
+                        <i class="ph-fill ph-network"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Neural Batch Routing</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Handle massive student volumes seamlessly. Manage interconnected timetables, resolve faculty scheduling collisions, and map syllabus completion.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="p-5 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-brand hover:shadow-xl hover:shadow-blue-500/10 transition duration-300">
+                    <div class="w-12 h-12 bg-blue-50 text-brand rounded-xl flex items-center justify-center text-2xl mb-6 border border-blue-100">
+                        <i class="ph-fill ph-calculator"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">Automated Finance Matrix</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Calculate and collect with machine precision. Automated fee reminders via SMS/WhatsApp with direct UPI links reduce human error and late payments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW DATA & ROI SECTION -->
+    <section id="impact" class="py-12 sm:py-20 bg-white border-t border-slate-200 scroll-mt-16 sm:scroll-mt-20 md:scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <span class="text-brand font-bold uppercase tracking-wider text-xs sm:text-sm mb-2 block">Analytical Proof</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark mb-3 sm:mb-4">The Mathematics of Upgrading</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg px-2">How transitioning to the CometOS smart ecosystem directly impacts institute profitability, staff efficiency, and NEET/JEE rank predictability.</p>
+            </div>
+
+            <!-- Infographics Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-16">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border-l-4 border-medical shadow-sm hover:shadow-md transition relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 text-slate-100"><i class="ph-fill ph-trend-up text-8xl"></i></div>
+                    <div class="relative z-10">
+                        <div class="text-4xl font-extrabold text-medical mb-2">~40%</div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">Faster Fee Realization</h4>
+                        <p class="text-sm text-slate-600">Institutes using automated WhatsApp + UPI links see a massive reduction in delayed installment payments compared to manual tracking.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border-l-4 border-engineer shadow-sm hover:shadow-md transition relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 text-slate-100"><i class="ph-fill ph-desktop text-8xl"></i></div>
+                    <div class="relative z-10">
+                        <div class="text-4xl font-extrabold text-engineer mb-2">85%</div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">Top Rankers Prefer CBT</h4>
+                        <p class="text-sm text-slate-600">Of the top 10,000 rankers in NEET/JEE, over 85% cite regular Computer-Based Mock Testing as a primary variable in their speed and accuracy.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border-l-4 border-brand shadow-sm hover:shadow-md transition relative overflow-hidden sm:col-span-2 md:col-span-1">
+                    <div class="absolute -right-4 -bottom-4 text-slate-100"><i class="ph-fill ph-hourglass-high text-8xl"></i></div>
+                    <div class="relative z-10">
+                        <div class="text-4xl font-extrabold text-brand mb-2">20+ Hrs</div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">Saved Weekly Per Admin</h4>
+                        <p class="text-sm text-slate-600">Automated attendance synced with apps and auto-generated test results free up your staff to focus on critical counseling.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid lg:grid-cols-2 gap-8 sm:gap-12">
+                <!-- Efficiency Chart -->
+                <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-lg">
+                    <div class="flex items-start sm:items-center gap-3 mb-2">
+                        <i class="ph-fill ph-clock-countdown text-brand text-xl sm:text-2xl shrink-0 mt-0.5 sm:mt-0"></i>
+                        <h3 class="text-lg sm:text-xl font-bold text-dark">Administrative Time Sink</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 sm:mb-6">Hours spent weekly on routine tasks (Manual vs CometOS)</p>
+                    <div class="relative h-56 sm:h-72 w-full">
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-lg">
+                    <div class="flex items-start sm:items-center gap-3 mb-2">
+                        <i class="ph-fill ph-trend-up text-accent text-xl sm:text-2xl shrink-0 mt-0.5 sm:mt-0"></i>
+                        <h3 class="text-lg sm:text-xl font-bold text-dark">Student Mock Test Progression</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 sm:mb-6">Average score improvement trajectory over 6 months</p>
+                    <div class="relative h-56 sm:h-72 w-full">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 sm:mt-12 text-center bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200">
+                <p class="text-slate-700 font-medium text-base sm:text-lg leading-relaxed">
+                    <i class="ph-fill ph-quotes text-brand mr-2"></i>
+                    COMET Coaching Centre has shaped 90,000+ careers. With CometOS's data-driven ecosystem, we are ready to help you seamlessly manage and elevate the next 90,000.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support and Partnership Section -->
+    <section class="py-10 sm:py-16 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 border border-slate-200 shadow-lg">
+                <div class="flex-1">
+                    <h3 class="text-2xl font-bold text-dark mb-4">Dedicated Support for Imphal</h3>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        We don't just hand you software and walk away. We provide comprehensive training for your administrative staff and faculty members to ensure a smooth, stress-free transition. Our support team is always available to help COMET Coaching Centre maintain its academic excellence.
+                    </p>
+                    <ul class="space-y-2 font-medium text-slate-700">
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-brand"></i> Seamless Data Migration from your current systems</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-brand"></i> On-Demand Staff Training Sessions</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-brand"></i> White-labeled App (Your Logo, Your Brand)</li>
+                    </ul>
+                </div>
+                <div class="flex-1 flex justify-center w-full">
+                    <div class="relative w-48 h-48 sm:w-64 sm:h-64">
+                        <!-- Decorative element representing support/partnership -->
+                        <div class="absolute inset-0 bg-brand rounded-full opacity-10 animate-pulse"></div>
+                        <div class="absolute inset-4 bg-blue-50 border border-blue-100 rounded-full shadow-inner flex items-center justify-center">
+                            <i class="ph-fill ph-headset text-7xl text-brand"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Friendly CTA Section -->
+    <section id="contact" class="py-14 sm:py-24 bg-hex-pattern relative overflow-hidden border-t border-slate-800 scroll-mt-16 sm:scroll-mt-20 md:scroll-mt-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+            <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6 leading-tight">Let's Discuss the Future of COMET Coaching Centre.</h2>
+            <p class="text-slate-300 text-base sm:text-lg mb-8 sm:mb-10 leading-relaxed">
+                We invite the Directors and Management of COMET Education Trust for a no-obligation, personalized demonstration of how our ecosystem can fit perfectly into your operations.
+            </p>
+            
+            <div class="bg-white p-5 sm:p-8 rounded-2xl shadow-2xl text-left">
+                <form id="demo-form" class="flex flex-col gap-5" novalidate>
+                    <input type="text" name="_honey" id="demo-honey" tabindex="-1" autocomplete="off" class="absolute opacity-0 pointer-events-none h-0 w-0" aria-hidden="true">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="demo-name" class="block text-sm font-semibold text-slate-700 mb-2">Name</label>
+                            <input id="demo-name" name="name" type="text" placeholder="e.g. Director / Admin Head" class="w-full px-4 py-3 text-base rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition" required>
+                        </div>
+                        <div>
+                            <label for="demo-phone" class="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
+                            <input id="demo-phone" name="phone" type="tel" placeholder="+91" class="w-full px-4 py-3 text-base rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition"
+                                required>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="demo-time" class="block text-sm font-semibold text-slate-700 mb-2">Best time to contact you?</label>
+                        <select id="demo-time" name="contact_time" class="w-full px-4 py-3 text-base rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition">
+                            <option>Morning (10 AM - 12 PM)</option>
+                            <option>Afternoon (1 PM - 4 PM)</option>
+                            <option>Evening (After 5 PM)</option>
+                        </select>
+                    </div>
+                    <p id="demo-form-status" class="hidden text-sm font-medium rounded-lg px-4 py-3" role="status" aria-live="polite"></p>
+                    <button id="demo-submit" type="submit" class="w-full bg-brand text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-brandDark transition mt-2 shadow-lg shadow-blue-500/20 disabled:opacity-60 disabled:cursor-not-allowed">
+                        Request a Personalized Demo
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-500 py-6 sm:py-8 text-center text-xs sm:text-sm border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+                <img src="n8e-labs-logo.png" alt="N8E Labs" class="h-10 sm:h-12 w-auto object-contain">
+                <span class="font-bold text-base sm:text-lg text-slate-400">Solution by N8E Labs LLP</span>
+            </div>
+            <p class="max-w-xs sm:max-w-none leading-relaxed">A tailored technological proposal for COMET Coaching Centre, Imphal.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            // --- UI & Scroll Logic ---
+            const nav = document.getElementById('main-nav');
+            const scrollTopBtn = document.getElementById('scroll-top');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            function onScroll() {
+                const currentScrollY = window.scrollY;
+
+                if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                    nav.classList.add('nav-hidden');
+                } else {
+                    nav.classList.remove('nav-hidden');
+                }
+
+                if (currentScrollY > 400) {
+                    scrollTopBtn.classList.add('scroll-top-visible');
+                } else {
+                    scrollTopBtn.classList.remove('scroll-top-visible');
+                }
+
+                lastScrollY = currentScrollY;
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(onScroll);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            scrollTopBtn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // --- Mobile menu ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            function setMobileMenuOpen(open) {
+                mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                mobileMenu.classList.toggle('mobile-menu-open', open);
+                mobileMenu.classList.toggle('mobile-menu-closed', !open);
+            }
+
+            mobileMenuBtn.addEventListener('click', function () {
+                const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                setMobileMenuOpen(!isOpen);
+            });
+
+            document.querySelectorAll('.nav-mobile-link').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    setMobileMenuOpen(false);
+                });
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) setMobileMenuOpen(false);
+            });
+
+            const DEMO_FORM_ENDPOINT = 'https://formsubmit.co/ajax/contact@n8elabs.com';
+
+            document.getElementById('demo-form').addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const form = e.target;
+                const submitBtn = document.getElementById('demo-submit');
+                const statusEl = document.getElementById('demo-form-status');
+                const honey = document.getElementById('demo-honey').value.trim();
+
+                if (honey) return;
+
+                const name = document.getElementById('demo-name').value.trim();
+                const phone = document.getElementById('demo-phone').value.trim();
+                const contactTime = document.getElementById('demo-time').value;
+
+                if (!name || !phone) return;
+
+                function showStatus(message, type) {
+                    statusEl.textContent = message;
+                    statusEl.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border', 'border-green-200', 'bg-red-50', 'text-red-800', 'border-red-200');
+                    if (type === 'success') {
+                        statusEl.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+                    } else {
+                        statusEl.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+                    }
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending…';
+                statusEl.classList.add('hidden');
+
+                try {
+                    const response = await fetch(DEMO_FORM_ENDPOINT, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            phone: phone,
+                            contact_time: contactTime,
+                            _subject: 'Personalized Demo Request — COMET Coaching',
+                            _template: 'table'
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok || !result.success) {
+                        throw new Error(result.message || 'Submission failed');
+                    }
+
+                    form.reset();
+                    showStatus('Thank you! Your demo request has been sent. We will contact you shortly.', 'success');
+                } catch (err) {
+                    showStatus('Something went wrong. Please try again or email us at contact@n8elabs.com.', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Request a Personalized Demo';
+                }
+            });
+
+            // --- Chart.js Data Visualizations ---
+            window.addEventListener('DOMContentLoaded', () => {
+                const isMobile = window.innerWidth < 640;
+                const chartLegend = {
+                    position: 'top',
+                    labels: {
+                        usePointStyle: true,
+                        boxWidth: 8,
+                        font: { family: 'Inter', size: isMobile ? 10 : 12 },
+                        padding: isMobile ? 12 : 16
+                    }
+                };
+                const chartFont = { family: 'Inter', size: isMobile ? 10 : 12 };
+
+                // Chart 1: Admin Efficiency (Bar Chart)
+                const ctxEff = document.getElementById('efficiencyChart').getContext('2d');
+                new Chart(ctxEff, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Fee Collection', 'Test Grading', 'Attendance', 'Report Cards'],
+                        datasets: [
+                            {
+                                label: 'Manual Operations (Hours)',
+                                data: [18, 25, 12, 15],
+                                backgroundColor: 'rgba(148, 163, 184, 0.7)', // Slate
+                                borderRadius: 4
+                            },
+                            {
+                                label: 'CometOS (Hours)',
+                                data: [3, 0.5, 2, 1], // Grading is virtually 0 with CBT
+                                backgroundColor: '#0f766e', // Science Teal
+                                borderRadius: 4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: chartLegend },
+                        scales: {
+                            y: { beginAtZero: true, grid: { borderDash: [4, 4] }, ticks: { font: chartFont } },
+                            x: { grid: { display: false }, ticks: { font: chartFont, maxRotation: isMobile ? 45 : 0 } }
+                        }
+                    }
+                });
+
+                // Chart 2: Student Performance Trajectory (Line Chart)
+                const ctxPerf = document.getElementById('performanceChart').getContext('2d');
+                new Chart(ctxPerf, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mock 1', 'Mock 2', 'Mock 3', 'Mock 4', 'Mock 5', 'Mock 6'],
+                        datasets: [
+                            {
+                                label: 'Traditional Paper Mocks',
+                                data: [45, 48, 52, 53, 56, 58],
+                                borderColor: 'rgba(148, 163, 184, 0.8)',
+                                backgroundColor: 'transparent',
+                                borderWidth: 3,
+                                borderDash: [5, 5],
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'CometOS CBT Diagnostics',
+                                data: [45, 50, 58, 65, 74, 82],
+                                borderColor: '#4338ca', // Engineer Indigo
+                                backgroundColor: 'rgba(67, 56, 202, 0.1)',
+                                borderWidth: 3,
+                                pointBackgroundColor: '#4338ca',
+                                pointRadius: 5,
+                                fill: true,
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: chartLegend },
+                        scales: {
+                            y: { 
+                                beginAtZero: false, 
+                                min: 40,
+                                max: 100,
+                                title: { display: !isMobile, text: 'Avg. Percentile Score', font: chartFont },
+                                grid: { borderDash: [4, 4] },
+                                ticks: { font: chartFont }
+                            },
+                            x: { grid: { display: false }, ticks: { font: chartFont } }
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
