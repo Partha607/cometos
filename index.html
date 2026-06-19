@@ -71,7 +71,7 @@
             transition: max-height 0.3s ease, opacity 0.3s ease;
         }
         #mobile-menu.mobile-menu-open {
-            max-height: 24rem;
+            max-height: 28rem;
             opacity: 1;
         }
         #mobile-menu.mobile-menu-closed {
@@ -107,28 +107,30 @@
                 </a>
 
                 <!-- Desktop nav -->
-                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center font-medium shrink-0">
+                <div class="hidden lg:flex space-x-6 xl:space-x-8 items-center font-medium shrink-0">
                     <a href="#vision" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600">The Vision</a>
                     <a href="#upgrade" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600">The Upgrade</a>
                     <a href="#features" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600">Ecosystem</a>
                     <a href="#impact" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600">Impact</a>
-                    <a href="https://school.cybernetsolutions.tech/login" target="_blank" rel="noopener noreferrer" class="bg-brand text-white px-5 lg:px-6 py-2.5 rounded-full hover:bg-brandDark transition shadow-md shadow-blue-500/20 font-semibold whitespace-nowrap">Preview Portal</a>
+                    <a href="#investment" class="hover:text-brand transition text-sm uppercase tracking-wide text-slate-600 font-bold text-brand">Pricing</a>
+                    <a href="https://school.cybernetsolutions.tech/login" target="_blank" rel="noopener noreferrer" class="bg-brand text-white px-5 xl:px-6 py-2.5 rounded-full hover:bg-brandDark transition shadow-md shadow-blue-500/20 font-semibold whitespace-nowrap">Preview Portal</a>
                 </div>
 
                 <!-- Mobile menu button -->
-                <button id="mobile-menu-btn" type="button" class="md:hidden flex items-center justify-center w-11 h-11 rounded-lg text-slate-700 hover:bg-slate-100 transition shrink-0" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <button id="mobile-menu-btn" type="button" class="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg text-slate-700 hover:bg-slate-100 transition shrink-0" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
                     <i class="ph-bold ph-list text-2xl menu-icon-open"></i>
                     <i class="ph-bold ph-x text-2xl menu-icon-close"></i>
                 </button>
             </div>
 
             <!-- Mobile nav panel -->
-            <div id="mobile-menu" class="mobile-menu-closed md:hidden border-t border-slate-100" role="navigation" aria-label="Mobile navigation">
+            <div id="mobile-menu" class="mobile-menu-closed lg:hidden border-t border-slate-100" role="navigation" aria-label="Mobile navigation">
                 <div class="py-4 flex flex-col gap-1">
                     <a href="#vision" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">The Vision</a>
                     <a href="#upgrade" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">The Upgrade</a>
                     <a href="#features" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">Ecosystem</a>
                     <a href="#impact" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">Impact</a>
+                    <a href="#investment" class="nav-mobile-link px-3 py-3 rounded-lg text-brand font-bold hover:bg-slate-50 transition">Investment Pricing</a>
                     <a href="#contact" class="nav-mobile-link px-3 py-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-brand transition">Request Demo</a>
                     <a href="https://school.cybernetsolutions.tech/login" target="_blank" rel="noopener noreferrer" class="mt-2 mx-3 bg-brand text-white px-6 py-3 rounded-full hover:bg-brandDark transition shadow-md font-semibold text-center">Preview Portal</a>
                 </div>
@@ -382,12 +384,89 @@
                     </div>
                 </div>
             </div>
-            
-            <div class="mt-8 sm:mt-12 text-center bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200">
-                <p class="text-slate-700 font-medium text-base sm:text-lg leading-relaxed">
-                    <i class="ph-fill ph-quotes text-brand mr-2"></i>
-                    COMET Coaching Centre has shaped 90,000+ careers. With CometOS's data-driven ecosystem, we are ready to help you seamlessly manage and elevate the next 90,000.
+        </div>
+    </section>
+
+    <!-- NEW: INVESTMENT & PRICING SECTION -->
+    <section id="investment" class="py-16 sm:py-24 bg-slate-900 text-white relative overflow-hidden border-t border-slate-800 scroll-mt-16 sm:scroll-mt-20 md:scroll-mt-24">
+        <div class="absolute inset-0 bg-hex-pattern opacity-40"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-accent font-bold uppercase tracking-widest text-xs sm:text-sm mb-2 block">Value Proposition</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">Transparent Investment. Infinite Scalability.</h2>
+                <p class="text-slate-300 max-w-3xl mx-auto text-base sm:text-lg">
+                    Most enterprise EdTech solutions tax your growth, charging ₹1,000 to ₹1,500 per student annually, plus exorbitant setup fees. 
+                    We believe your technology should cost <strong class="text-cyan-400">less than what you currently spend on printing OMR sheets.</strong>
                 </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-start">
+                
+                <!-- The Market Reality Box (Anchoring) -->
+                <div class="lg:col-span-1 bg-slate-800/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-slate-700 shadow-2xl">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2"><i class="ph-fill ph-scales text-accent text-2xl"></i> The Market Reality</h3>
+                    <div class="space-y-6">
+                        <div class="opacity-60 grayscale pb-6 border-b border-slate-700">
+                            <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">Competitor Platforms</h4>
+                            <div class="text-2xl font-bold text-slate-300">~₹1,200 <span class="text-sm font-normal text-slate-400">/ student / year</span></div>
+                            <p class="text-xs text-slate-400 mt-1">+ Up to ₹2 Lakhs in initial Setup & Server Fees.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold uppercase tracking-wider text-cyan-400 mb-2">CometOS by N8E Labs</h4>
+                            <div class="text-3xl font-bold text-white">₹300 <span class="text-sm font-normal text-slate-300">/ student / year</span></div>
+                            <p class="text-xs text-slate-300 mt-1 italic">(Calculated at base tier of 500 students. Drops as you scale.)</p>
+                        </div>
+                    </div>
+                    <ul class="mt-8 space-y-3 text-sm text-slate-300">
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-green-400"></i> Zero Server Maintenance Costs</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-green-400"></i> Zero Initial Setup Fee</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-green-400"></i> Free Lifetime Updates</li>
+                    </ul>
+                </div>
+
+                <!-- Pricing Tiers -->
+                <div class="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+                    
+                    <!-- Base Tier -->
+                    <div class="bg-gradient-to-b from-brandDark to-brand rounded-3xl p-6 sm:p-8 border border-cyan-500/30 shadow-xl shadow-brand/20 relative">
+                        <div class="absolute top-0 right-0 bg-accent text-dark text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-3xl uppercase tracking-wider">Foundation</div>
+                        <h4 class="text-lg font-medium text-cyan-100 mb-1">Up to 500 Students</h4>
+                        <div class="text-4xl font-extrabold text-white mb-6">₹1,50,000 <span class="text-base font-normal text-cyan-200">/ year</span></div>
+                        
+                        <div class="space-y-4 text-sm text-white/90">
+                            <p class="flex items-start gap-2"><i class="ph-fill ph-caret-right text-cyan-300 mt-0.5"></i> Includes the complete, unlocked CometOS Admin, Teacher, Student, and Parent Ecosystem.</p>
+                            <p class="flex items-start gap-2"><i class="ph-fill ph-caret-right text-cyan-300 mt-0.5"></i> Unlimited CBT Exams & File Storage.</p>
+                            <p class="flex items-start gap-2"><i class="ph-fill ph-caret-right text-cyan-300 mt-0.5"></i> Custom Branded Mobile App.</p>
+                        </div>
+                    </div>
+
+                    <!-- Scaling Tiers -->
+                    <div class="bg-slate-800/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-slate-700 flex flex-col justify-center">
+                        <h4 class="text-lg font-medium text-slate-300 mb-4">Volume Scaling (Added to Base)</h4>
+                        
+                        <div class="space-y-5">
+                            <div>
+                                <div class="text-sm text-slate-400">501 - 2,000 Students</div>
+                                <div class="text-xl font-bold text-white">+ ₹200 <span class="text-sm font-normal text-slate-400">per extra student / year</span></div>
+                            </div>
+                            <div class="border-t border-slate-700 pt-3">
+                                <div class="text-sm text-slate-400">2,001 - 10,000 Students</div>
+                                <div class="text-xl font-bold text-white">+ ₹150 <span class="text-sm font-normal text-slate-400">per extra student / year</span></div>
+                            </div>
+                            <div class="border-t border-slate-700 pt-3">
+                                <div class="text-sm text-accent font-semibold">10,000+ Students (Enterprise)</div>
+                                <div class="text-xl font-bold text-white">+ ₹100 <span class="text-sm font-normal text-slate-400">per extra student / year</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center">
+                 <p class="text-slate-400 text-sm mb-4"><i class="ph-fill ph-shield-check text-cyan-400 mr-1"></i> Transparent flat pricing. No hidden cloud computing charges. No per-transaction penalties.</p>
+                 <a href="#contact" class="inline-block bg-white text-dark px-8 py-3.5 rounded-full font-bold hover:bg-slate-100 transition shadow-lg shadow-white/10">Lock In Your Custom Deal</a>
             </div>
         </div>
     </section>
@@ -531,7 +610,7 @@
             });
 
             window.addEventListener('resize', function () {
-                if (window.innerWidth >= 768) setMobileMenuOpen(false);
+                if (window.innerWidth >= 1024) setMobileMenuOpen(false);
             });
 
             const DEMO_FORM_ENDPOINT = 'https://formsubmit.co/ajax/contact@n8elabs.com';
